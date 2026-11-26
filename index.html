@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">📦 InventoryPro</div>
+        <div class="header-right">
+            <span id="currentDate"></span>
+            <button class="btn btn-dark" onclick="exportCSV()">Export CSV</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Inventory Dashboard</h1>
+                <p>Manage your products and stock efficiently.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openModal()">
+                + Add Product
+            </button>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+                <span>Products registered</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Stock Units</p>
+                <h2 id="totalUnits">0</h2>
+                <span>Units in inventory</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Inventory Value</p>
+                <h2 id="inventoryValue">₹0</h2>
+                <span>Total stock value</span>
+            </div>
+
+            <div class="stat-card warning">
+                <p>Low Stock Items</p>
+                <h2 id="lowStock">0</h2>
+                <span>Products requiring attention</span>
+            </div>
+
+        </section>
+
+        <!-- Inventory Section -->
+        <section class="inventory-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Product Inventory</h2>
+                    <p>View and manage all your products.</p>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="toolbar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products..."
+                    oninput="renderProducts()"
+                >
+
+                <select id="statusFilter" onchange="renderProducts()">
+                    <option value="all">All Availability</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <select id="stockFilter" onchange="renderProducts()">
+                    <option value="all">All Stock Levels</option>
+                    <option value="available">In Stock</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+                <select id="sortFilter" onchange="renderProducts()">
+                    <option value="default">Default Sorting</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="price">Price (Low-High)</option>
+                    <option value="quantity">Quantity (High-Low)</option>
+                </select>
+
+            </div>
+
+            <!-- Product Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Stock Status</th>
+                            <th>Availability</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable">
+                        <!-- JavaScript generates rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="productCount">Showing 0 products</span>
+                <button class="btn btn-outline" onclick="resetFilters()">
+                    Reset Filters
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <label for="productName">Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Enter product name"
+                    required
+                >
+
+                <label for="productCategory">Category</label>
+                <input
+                    type="text"
+                    id="productCategory"
+                    placeholder="Enter category"
+                    required
+                >
+
+                <label for="productPrice">Price (₹)</label>
+                <input
+                    type="number"
+                    id="productPrice"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter price"
+                    required
+                >
+
+                <label for="productQuantity">Quantity</label>
+                <input
+                    type="number"
+                    id="productQuantity"
+                    min="0"
+                    step="1"
+                    placeholder="Enter quantity"
+                    required
+                >
+
+                <label for="productThreshold">Low Stock Threshold</label>
+                <input
+                    type="number"
+                    id="productThreshold"
+                    min="0"
+                    step="1"
+                    value="5"
+                    required
+                >
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline"
+                        onclick="closeModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Product
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>InventoryPro © 2026 | Inventory Management System</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
